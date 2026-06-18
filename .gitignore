@@ -1,0 +1,9 @@
+﻿# Datos grandes y binarios generados
+raw/
+memoria/*.docx
+memoria/*.pdf
+figuras/
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
