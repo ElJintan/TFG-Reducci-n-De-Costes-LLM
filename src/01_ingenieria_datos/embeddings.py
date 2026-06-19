@@ -1,3 +1,17 @@
+"""
+Paso 5 — Clasificación de tareas mediante embeddings.
+
+Genera embeddings multilingües (paraphrase-multilingual-MiniLM-L12-v2) para
+todos los prompts y reclasifica su tarea por similitud coseno con prototipos
+de cada categoría. Los prompts con similitud < 0.30 quedan como "other".
+
+Salida:
+  - raw/corpus_final.jsonl  (campo tarea actualizado)
+  - raw/embeddings.npy      (matriz float32, reutilizable)
+
+Ejecutar:  python src/01_ingenieria_datos/embeddings.py
+"""
+
 import json
 import numpy as np
 from collections import defaultdict

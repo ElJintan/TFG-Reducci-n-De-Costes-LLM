@@ -1,3 +1,17 @@
+"""
+Paso 4 — Enriquecimiento del corpus.
+
+Añade métricas lingüísticas y de tokenización a raw/corpus_limpio_v2.jsonl:
+  - Tokens reales según tiktoken (cl100k/o200k) y el tokenizador de NLLB-200
+  - Fertilidad (tokens/palabra) — variable central del coste
+  - Complejidad sintáctica (longitud media de frase) y riqueza léxica (Guiraud)
+  - Clasificación de tarea (heurística por palabras clave + embeddings)
+
+Salida: raw/corpus_enriquecido.jsonl
+
+Ejecutar:  python src/01_ingenieria_datos/enriquecer.py
+"""
+
 import json
 import math
 import tiktoken

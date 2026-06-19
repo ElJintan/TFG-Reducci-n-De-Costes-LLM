@@ -1,3 +1,15 @@
+"""
+Paso 1 — Extracción del corpus bruto.
+
+Descarga tres datasets de HuggingFace con prompts en español y los
+vuelca en raw/corpus_bruto.jsonl con metadatos de fuente y licencia:
+  - OpenAssistant/oasst1      (español nativo, Apache-2.0)
+  - CohereForAI/aya_dataset   (español nativo, Apache-2.0)
+  - bertin-project/alpaca-spanish  (traducido, CC-BY-SA-3.0)
+
+Ejecutar:  python src/01_ingenieria_datos/extraer.py
+"""
+
 import json
 import uuid
 import datetime

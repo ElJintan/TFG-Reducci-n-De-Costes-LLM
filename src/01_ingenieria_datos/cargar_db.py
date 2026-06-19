@@ -1,8 +1,20 @@
+"""
+Paso 6 — Carga del corpus en PostgreSQL.
+
+Recrea el esquema relacional (tablas fuentes + prompts) y carga
+raw/corpus_final.jsonl en la base de datos local `tfg`.
+
+ATENCIÓN: hace DROP TABLE de prompts y fuentes antes de recrearlas.
+Solo ejecutar una vez o cuando se quiera reinicializar la BD.
+
+Ejecutar:  python src/01_ingenieria_datos/cargar_db.py
+"""
+
 import json
 import psycopg2
 from psycopg2.extras import execute_values
 
-RUTA = "D:/TFG/raw/corpus_final.jsonl"
+RUTA = "raw/corpus_final.jsonl"
 
 conn = psycopg2.connect(host="localhost", dbname="tfg", user="postgres", password="postgres")
 cur = conn.cursor()

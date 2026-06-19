@@ -1,3 +1,16 @@
+"""
+Paso 3 — Limpieza avanzada del corpus.
+
+Aplica dos filtros adicionales sobre raw/corpus_limpio.jsonl:
+  1. Filtro de calidad: ratio de letras, dígitos, texto repetitivo y URLs
+  2. Near-deduplicación por similitud de n-gramas (Jaccard > 0.7 dentro
+     de ventanas de longitud similar)
+
+Salida: raw/corpus_limpio_v2.jsonl
+
+Ejecutar:  python src/01_ingenieria_datos/limpiar_avanzado.py
+"""
+
 import json
 import re
 from collections import defaultdict

@@ -1,3 +1,18 @@
+"""
+Paso 2 — Limpieza básica del corpus.
+
+Aplica un embudo de filtros sobre raw/corpus_bruto.jsonl:
+  1. Reparación de codificación rota (ftfy)
+  2. Filtro de longitud (5-1000 palabras)
+  3. Detección de idioma (solo español)
+  4. Deduplicación exacta por hash MD5
+  5. Anonimización básica (emails, teléfonos)
+
+Salida: raw/corpus_limpio.jsonl
+
+Ejecutar:  python src/01_ingenieria_datos/limpiar.py
+"""
+
 import json
 import re
 import ftfy
@@ -71,7 +86,7 @@ with open(salida, "w", encoding="utf-8") as f:
     for r in registros:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-# ── Reporte (esto va a tu memoria) ───────────────────────────────────────
+# ── Reporte ───────────────────────────────────────────────────────────────
 print(f"\n{'='*45}")
 print(f"  EMBUDO DE LIMPIEZA")
 print(f"{'='*45}")
